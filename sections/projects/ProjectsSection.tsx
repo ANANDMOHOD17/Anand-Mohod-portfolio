@@ -8,12 +8,42 @@ import {
   ChevronRight,
   ArrowRight,
   ArrowUpRight,
+  Code2,
+  Cpu,
+  Database,
   ExternalLink,
   Github,
+  Globe,
   Layers,
+  Server,
+  Sparkles,
+  Terminal,
 } from 'lucide-react';
 import { useReducedMotion } from 'framer-motion';
 import { cn, getAssetPath } from '@/lib/utils';
+
+function getTechIcon(tag: string) {
+  const t = tag.toLowerCase();
+  if (t.includes('react') || t.includes('vite') || t.includes('tailwind') || t.includes('css') || t.includes('html')) {
+    return Code2;
+  }
+  if (t.includes('sql') || t.includes('mongo') || t.includes('postgres')) {
+    return Database;
+  }
+  if (t.includes('python') || t.includes('node') || t.includes('express') || t.includes('flask') || t.includes('fastapi')) {
+    return Server;
+  }
+  if (t.includes('gemini') || t.includes('ai') || t.includes('speech')) {
+    return Sparkles;
+  }
+  if (t.includes('leaflet') || t.includes('api') || t.includes('pwa') || t.includes('chart')) {
+    return Globe;
+  }
+  if (t.includes('canvas')) {
+    return Cpu;
+  }
+  return Terminal;
+}
 
 // ============================================================================
 // 📁 PROJECT DATA SCHEMA & REPOSITORY
@@ -227,9 +257,19 @@ export default function ProjectsSection() {
       resizeTimer = setTimeout(updatePadding, 100);
     };
     window.addEventListener('resize', debouncedResize);
+
+    const observer =
+      typeof ResizeObserver !== 'undefined' && carouselRef.current
+        ? new ResizeObserver(() => updatePadding())
+        : null;
+    if (observer && carouselRef.current) {
+      observer.observe(carouselRef.current);
+    }
+
     return () => {
       clearTimeout(resizeTimer);
       window.removeEventListener('resize', debouncedResize);
+      observer?.disconnect();
     };
   }, [updatePadding]);
 
@@ -447,8 +487,8 @@ export default function ProjectsSection() {
           onMouseLeave={handleMouseLeave}
           className="flex items-center gap-6 md:gap-8 overflow-x-auto scroll-smooth snap-x snap-mandatory py-6 select-none cursor-grab active:cursor-grabbing outline-none no-scrollbar [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
           style={{
-            paddingLeft: sidePadding > 0 ? `${sidePadding}px` : 'calc(50vw - min(480px, 45vw))',
-            paddingRight: sidePadding > 0 ? `${sidePadding}px` : 'calc(50vw - min(480px, 45vw))',
+            paddingLeft: sidePadding > 0 ? `${sidePadding}px` : 'calc(50vw - min(625px, 46vw))',
+            paddingRight: sidePadding > 0 ? `${sidePadding}px` : 'calc(50vw - min(625px, 46vw))',
           }}
         >
           {selectedProjectsData.map((project, idx) => {
@@ -473,160 +513,144 @@ export default function ProjectsSection() {
                 className={`relative shrink-0 snap-center transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] motion-reduce:transition-none motion-reduce:transform-none ${
                   isActive
                     ? 'scale-100 opacity-100 z-10'
-                    : 'scale-[0.92] md:scale-[0.94] opacity-80 md:opacity-85 hover:opacity-95 z-0 cursor-pointer'
-                } w-[88vw] sm:w-[82vw] md:w-[860px] lg:w-[940px] xl:w-[980px]`}
+                    : 'scale-[0.94] md:scale-[0.95] opacity-75 md:opacity-85 hover:opacity-95 z-0 cursor-pointer'
+                } w-[92vw] sm:w-[88vw] lg:w-[min(92vw,1120px)] xl:w-[min(90vw,1250px)]`}
               >
                 {/* CARD CONTAINER */}
-                <div className="group/card relative rounded-3xl border border-[var(--border)] hover:border-[var(--accent)]/40 bg-[var(--bg-elevated)] shadow-[var(--shadow-md)] overflow-hidden transition-all duration-500">
-                  <div className="flex flex-col lg:flex-row min-h-[520px]">
+                <div className="group/card relative rounded-[24px] border border-[var(--border)] dark:border-[rgba(139,92,246,0.25)] hover:border-[var(--accent)]/60 bg-[var(--bg-elevated)] dark:bg-[#11111F] shadow-[var(--shadow-md)] hover:shadow-[0_24px_60px_rgba(121,87,255,0.18)] overflow-hidden transition-all duration-500 hover:-translate-y-1">
+                  <div className="flex flex-col lg:flex-row lg:items-stretch min-h-[500px] lg:min-h-[540px]">
                     {/* ========================================================= */}
-                    {/* LEFT PANEL (Visual — 42%) */}
+                    {/* LEFT PANEL (Large Website Preview — 60%) */}
                     {/* ========================================================= */}
-                    <div className="w-full lg:w-[42%] flex flex-col justify-between p-6 sm:p-7 md:p-8 bg-[var(--bg-subtle)] relative overflow-hidden border-b lg:border-b-0 lg:border-r border-[var(--border)]">
-                      {/* Subtle ambient gradient mesh & glow */}
-                      <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,var(--accent-soft),transparent_65%)] pointer-events-none" />
-                      <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none opacity-40" />
+                    <div className="w-full lg:w-[60%] flex flex-col justify-center p-4 sm:p-6 lg:p-7 bg-[#0c0d18] dark:bg-[#080810] relative overflow-hidden border-b lg:border-b-0 lg:border-r border-[var(--border)] dark:border-[rgba(139,92,246,0.22)]">
+                      {/* Ambient purple radial glow & subtle grid */}
+                      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(121,87,255,0.22),transparent_72%)] pointer-events-none" />
+                      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(139,92,246,0.07)_1px,transparent_1px),linear-gradient(to_bottom,rgba(139,92,246,0.07)_1px,transparent_1px)] bg-[size:28px_28px] pointer-events-none opacity-50" />
 
-                      {/* Top Header inside Visual Panel */}
-                      <div className="relative z-10 flex items-center justify-between gap-3 mb-6">
-                        <span className="font-mono text-[11px] text-[var(--text-faint)] tracking-wider font-medium">
+                      {/* Subtle top bar inside visual stage */}
+                      <div className="relative z-10 flex items-center justify-between gap-3 mb-3 sm:mb-4">
+                        <span className="font-mono text-[11px] text-slate-400 tracking-widest font-medium">
                           {cardIndexStr} / {cardTotalStr}
                         </span>
 
-                        <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider text-[var(--accent)] border border-[var(--accent)]/30 bg-[var(--accent-soft)] backdrop-blur-md">
-                          {project.badge}
-                        </span>
+                        {project.liveUrl && (
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-400/25">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                            <span>Live Preview</span>
+                          </span>
+                        )}
                       </div>
 
-                      {/* Center Mock UI Illustration / Glass-morphism Frame */}
-                      <div className="relative z-10 my-auto py-2 group/frame">
-                        <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] lg:aspect-[16/11] rounded-2xl overflow-hidden border border-[var(--border-strong)] bg-[var(--bg-elevated)] shadow-[var(--shadow-sm)] backdrop-blur-xl transition-transform duration-500 ease-out group-hover/card:scale-[1.02]">
-                          {/* Mock Browser/Device Header */}
-                          <div className="h-6 w-full bg-[var(--bg-subtle)] border-b border-[var(--border)] px-3 flex items-center justify-between">
+                      {/* Large Browser-Window Screenshot Frame */}
+                      <div className="relative z-10 w-full my-auto">
+                        <div className="relative w-full rounded-2xl overflow-hidden border border-violet-400/25 bg-[#11111F] shadow-[0_18px_48px_rgba(0,0,0,0.55),0_0_40px_rgba(121,87,255,0.18)] transition-all duration-500 ease-out group-hover/card:border-violet-400/50 group-hover/card:shadow-[0_22px_58px_rgba(0,0,0,0.65),0_0_54px_rgba(121,87,255,0.28)]">
+                          {/* Browser Window Header */}
+                          <div className="h-7 w-full bg-[#17172A] border-b border-white/10 px-3.5 flex items-center justify-between">
                             <div className="flex items-center gap-1.5">
-                              <span className="w-2 h-2 rounded-full bg-rose-500/80" />
-                              <span className="w-2 h-2 rounded-full bg-amber-500/80" />
-                              <span className="w-2 h-2 rounded-full bg-emerald-500/80" />
+                              <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
+                              <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
+                              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
                             </div>
-                            <div className="h-3.5 px-3 rounded-full bg-[var(--bg-elevated)] border border-[var(--border)] flex items-center justify-center text-[9px] font-mono text-[var(--text-faint)]">
+                            <div className="h-4 px-3 rounded-full bg-[#0e0f1c] border border-white/10 flex items-center justify-center text-[10px] font-mono text-slate-300 tracking-wide">
                               {project.code ? project.code : 'portfolio.preview'}
                             </div>
-                            <Layers className="w-3 h-3 text-[var(--text-faint)]" />
+                            <Layers className="w-3.5 h-3.5 text-slate-400" />
                           </div>
 
-                          {/* Screenshot with glassmorphism overlays */}
-                          <div className="relative w-full h-[calc(100%-24px)] overflow-hidden bg-[var(--bg-subtle)]">
+                          {/* Full-width 16:9 Screenshot Stage (no cropping, preserves original proportions) */}
+                          <div className="relative w-full aspect-[16/9] overflow-hidden bg-[#080810]">
                             {project.image ? (
                               <Image
                                 src={getAssetPath(project.image)}
-                                alt={`Mock interface preview for ${project.title}`}
+                                alt={`Website screenshot preview for ${project.title}`}
                                 fill
-                                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
-                                className="object-cover object-top transition-transform duration-700 ease-out group-hover/card:scale-105"
+                                sizes="(max-width: 1024px) 92vw, 760px"
+                                className="object-contain object-center transition-transform duration-700 ease-out group-hover/card:scale-[1.03]"
                                 priority={idx === 0}
                               />
                             ) : (
-                              /* Stylized SVG Mock UI Illustration if no image */
-                              <div className="w-full h-full flex flex-col justify-center items-center p-6 text-center bg-[var(--bg-subtle)]">
-                                <div className="w-12 h-12 rounded-xl bg-[var(--accent-soft)] border border-[var(--border)] flex items-center justify-center mb-3 text-[var(--accent)]">
-                                  <Layers className="w-6 h-6 text-[var(--accent)]" />
+                              <div className="w-full h-full flex flex-col justify-center items-center p-6 text-center bg-[#11111F]">
+                                <div className="w-14 h-14 rounded-xl bg-violet-500/15 border border-violet-400/30 flex items-center justify-center mb-3 text-violet-300">
+                                  <Layers className="w-7 h-7" />
                                 </div>
-                                <div className="w-3/4 h-2 bg-[var(--border)] rounded-full mb-2" />
-                                <div className="w-1/2 h-2 bg-[var(--accent-soft)] rounded-full" />
+                                <div className="w-3/4 h-2 bg-white/10 rounded-full mb-2" />
+                                <div className="w-1/2 h-2 bg-violet-500/20 rounded-full" />
                               </div>
                             )}
-
-                            {/* Stylized Glass Telemetry Chip Overlay */}
-                            <div className="absolute top-2.5 right-2.5 rounded-md bg-[var(--bg-elevated)]/90 backdrop-blur-md border border-[var(--border)] px-2 py-0.5 text-[9px] font-mono text-[var(--accent)] flex items-center gap-1.5 shadow-[var(--shadow-sm)]">
-                              <span className="w-1.5 h-1.5 rounded-full bg-[var(--success)] animate-pulse" />
-                              <span>Live Engine</span>
-                            </div>
-
-                            {/* Soft bottom vignette overlay */}
-                            <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg)]/30 via-transparent to-transparent pointer-events-none" />
                           </div>
                         </div>
-                      </div>
-
-                      {/* Bottom-left: Title & small muted subtitle */}
-                      <div className="relative z-10 pt-4 mt-auto">
-                        <h4 className="text-lg sm:text-xl font-bold text-[var(--text)] leading-tight line-clamp-2">
-                          {project.title}
-                        </h4>
-                        <p className="text-xs text-[var(--text-muted)] mt-1 line-clamp-1 font-mono">
-                          {project.subtitle}
-                        </p>
                       </div>
                     </div>
 
                     {/* ========================================================= */}
-                    {/* RIGHT PANEL (Content — 58%) */}
+                    {/* RIGHT PANEL (Project Details — 40%) */}
                     {/* ========================================================= */}
-                    <div className="w-full lg:w-[58%] flex flex-col justify-between p-6 sm:p-8 md:p-10 bg-[var(--bg-elevated)]">
+                    <div className="w-full lg:w-[40%] flex flex-col justify-between p-6 sm:p-7 lg:p-8 bg-[var(--bg-elevated)] dark:bg-[#11111F]">
                       <div className="space-y-4">
-                        {/* Meta row: bold year · event/type · status · code */}
-                        <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[var(--text-muted)]">
-                          <span className="font-bold text-[var(--text)] text-xs">{project.year}</span>
-                          <span className="text-[var(--border-strong)]">·</span>
-                          <span className="uppercase tracking-wider">{project.event}</span>
-                          <span className="text-[var(--border-strong)]">·</span>
-                          <span className="text-[var(--success)] font-medium inline-flex items-center gap-1.5">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[var(--success)] animate-pulse" />
-                            {project.status}
+                        {/* Category Badge + Meta Row */}
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="inline-flex items-center px-3 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider text-[var(--accent)] dark:text-[#A78BFA] border border-[var(--accent)]/30 dark:border-[rgba(139,92,246,0.35)] bg-[var(--accent-soft)] dark:bg-[#17172A]">
+                            {project.badge}
                           </span>
-                          {project.code && (
-                            <>
-                              <span className="text-[var(--border-strong)]">·</span>
-                              <span className="text-[var(--accent)] font-semibold">{project.code}</span>
-                            </>
-                          )}
+
+                          <div className="flex items-center gap-2 font-mono text-[11px] text-[var(--text-muted)]">
+                            <span className="font-bold text-[var(--text)]">{project.year}</span>
+                            <span className="text-[var(--border-strong)]">·</span>
+                            <span className="text-[var(--success)] font-medium inline-flex items-center gap-1.5">
+                              <span className="w-1.5 h-1.5 rounded-full bg-[var(--success)] animate-pulse" />
+                              {project.status}
+                            </span>
+                          </div>
                         </div>
 
-                        {/* Large bold project title */}
+                        {/* Project Title & Subtitle */}
                         <div>
                           <h3
-                            className="font-sans font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[var(--text)] tracking-tight leading-tight"
+                            className="font-sans font-extrabold text-2xl sm:text-3xl text-[var(--text)] dark:text-[#F8FAFC] tracking-tight leading-[1.15]"
                             style={{ fontFamily: 'var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif' }}
                           >
                             {project.title}
                           </h3>
 
-                          {/* One-line subtitle (medium weight, light grey) */}
-                          <p className="text-sm sm:text-[15px] font-medium text-[var(--text-muted)] leading-snug line-clamp-1 mt-1.5">
+                          <p className="text-xs sm:text-sm font-medium text-[var(--accent)] dark:text-[#A78BFA] leading-snug mt-1.5">
                             {project.subtitle}
                           </p>
                         </div>
 
-                        {/* 2–3 line description in muted grey, comfortable line-height */}
-                        <p className="text-sm sm:text-[15px] text-[var(--text-muted)] leading-relaxed line-clamp-3">
+                        {/* Project Description */}
+                        <p className="text-sm text-[var(--text-muted)] dark:text-[#A1A1B5] leading-relaxed">
                           {project.description}
                         </p>
 
-                        {/* Tech / keyword pills */}
-                        <div className="flex flex-wrap gap-2 pt-2">
-                          {project.tags.map((tag) => (
-                            <span
-                              key={tag}
-                              className="btn-outline rounded-full px-3 py-1 text-xs font-mono"
-                            >
-                              {tag}
-                            </span>
-                          ))}
+                        {/* Tech Stack Badges with Icons */}
+                        <div className="flex flex-wrap gap-1.5 pt-1">
+                          {project.tags.map((tag) => {
+                            const TechIcon = getTechIcon(tag);
+                            return (
+                              <span
+                                key={tag}
+                                className="btn-outline inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-mono"
+                              >
+                                <TechIcon className="w-3 h-3 shrink-0 opacity-85" />
+                                <span>{tag}</span>
+                              </span>
+                            );
+                          })}
                         </div>
 
-                        {/* Role description */}
-                        <div className="text-xs sm:text-sm leading-relaxed border-t border-[var(--border)] pt-4">
-                          <span className="font-semibold text-[var(--text)]">Role: </span>
-                          <span className="text-[var(--text-muted)]">{project.role}</span>
+                        {/* Role / Contribution */}
+                        <div className="text-xs sm:text-[13px] leading-relaxed border-t border-[var(--border)] pt-3.5">
+                          <span className="font-semibold text-[var(--text)] dark:text-[#F8FAFC]">Role: </span>
+                          <span className="text-[var(--text-muted)] dark:text-[#A1A1B5]">{project.role}</span>
                         </div>
                       </div>
 
-                      {/* Action buttons row */}
-                      <div className="pt-6 sm:pt-8 flex flex-wrap items-center gap-3">
+                      {/* Action Buttons Row */}
+                      <div className="pt-6 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5">
                         {/* Primary Button: View case study */}
                         <Link
                           href={project.caseStudyUrl}
-                          className="group/btn inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[var(--accent)] to-[var(--accent-2)] px-6 py-2.5 text-sm font-semibold text-[var(--accent-contrast)] shadow-[var(--shadow-sm)] dark:shadow-[0_4px_20px_rgba(91,75,255,0.25)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)] dark:hover:shadow-[0_6px_28px_rgba(91,75,255,0.45)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:ring-offset-2 focus:ring-offset-[var(--bg)]"
+                          className="group/btn inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[var(--accent)] to-[var(--accent-2)] px-5 py-2.5 text-xs sm:text-sm font-semibold text-[var(--accent-contrast)] shadow-[var(--shadow-sm)] dark:shadow-[0_4px_20px_rgba(121,87,255,0.3)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-md)] dark:hover:shadow-[0_6px_28px_rgba(121,87,255,0.45)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:ring-offset-2 focus:ring-offset-[var(--bg)]"
                         >
                           <span>View case study</span>
                           <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
@@ -638,7 +662,7 @@ export default function ProjectsSection() {
                             href={project.liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="btn-outline inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-mono"
+                            className="btn-outline inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-mono transition-all duration-300 hover:-translate-y-0.5"
                             aria-label={`Open live demo of ${project.title}`}
                           >
                             <ExternalLink className="w-3.5 h-3.5" />
@@ -652,7 +676,7 @@ export default function ProjectsSection() {
                             href={project.githubUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="btn-outline inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-mono"
+                            className="btn-outline inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-mono transition-all duration-300 hover:-translate-y-0.5"
                             aria-label={`View GitHub repository of ${project.title}`}
                           >
                             <Github className="w-3.5 h-3.5" />
