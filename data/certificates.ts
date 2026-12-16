@@ -2,6 +2,18 @@ import { Certificate } from '@/types';
 
 export const certificatesData: Certificate[] = [
   {
+    id: 'aws-student-community-day-yavatmal-2026',
+    name: 'AWS Student Community Day Yavatmal',
+    issuer: 'AWS Student Builder Group Yavatmal',
+    date: 'Oct 18, 2026',
+    pdfUrl: '/certificates/anand-mohod-aws-student-community-day-yavatmal-2026.pdf',
+    preview: '/certificates/previews/aws-student-community-day-yavatmal-2026.webp',
+    aspectRatio: 1.415,
+    description: 'Certificate of Attendance for participating in AWS Student Community Day Yavatmal on 18 October 2026, organized by AWS Student Builder Group Yavatmal.',
+    featured: true,
+    category: 'Cloud / Community',
+  },
+  {
     id: 'ycce-tantragyutki-hackathon-2026',
     name: 'Tantragyutki (Hackathon) — Prarambh 2.0',
     issuer: 'Engineering India YCCE, YCCE Nagpur',
