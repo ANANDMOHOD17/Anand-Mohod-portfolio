@@ -179,6 +179,24 @@ export const selectedProjectsData: PortfolioProject[] = [
     liveUrl: 'https://anandmohod17.github.io/MANDI_MITRA/',
     githubUrl: 'https://github.com/ANANDMOHOD17/MANDI_MITRA',
   },
+  {
+    index: '07',
+    badge: 'COMPUTER VISION · DESKTOP AI',
+    year: '2026',
+    event: 'Desktop Computer Vision App',
+    status: 'Completed',
+    code: 'HGV-26',
+    title: 'AI Hand Gesture Volume Controller',
+    subtitle: 'Real-Time 21-Landmark Palm Openness Audio Controller',
+    description:
+      'Windows desktop app using your webcam, OpenCV, and MediaPipe 21-landmark HandLandmarker tracking to continuously estimate palm openness and smoothly adjust Windows Master Volume via Core Audio (WASAPI) with an optional PySide6 GUI.',
+    tags: ['Python', 'OpenCV', 'MediaPipe', 'NumPy', 'PyCaw', 'comtypes', 'PySide6', 'Pytest'],
+    role: 'Python & Computer Vision Developer — Built the MediaPipe 21-landmark palm openness estimator, EMA volume smoother, Windows WASAPI PyCaw controller, OpenCV HUD, optional PySide6 dashboard, and 23 Pytest unit tests.',
+    image: '/images/projects/hand-gesture-volume-controller.jpg',
+    caseStudyUrl: '/projects/ai-hand-gesture-volume-controller',
+    liveUrl: null,
+    githubUrl: 'https://github.com/ANANDMOHOD17/Palm-vol',
+  },
 ];
 
 export default function ProjectsSection() {
