@@ -493,8 +493,6 @@ export default function ProjectsSection() {
         >
           {selectedProjectsData.map((project, idx) => {
             const isActive = idx === currentIndex;
-            const cardTotalStr = totalProjects < 10 ? `0${totalProjects}` : `${totalProjects}`;
-            const cardIndexStr = idx + 1 < 10 ? `0${idx + 1}` : `${idx + 1}`;
 
             return (
               <div
@@ -518,68 +516,29 @@ export default function ProjectsSection() {
               >
                 {/* CARD CONTAINER */}
                 <div className="group/card relative rounded-[24px] border border-[var(--border)] dark:border-[rgba(139,92,246,0.25)] hover:border-[var(--accent)]/60 bg-[var(--bg-elevated)] dark:bg-[#11111F] shadow-[var(--shadow-md)] hover:shadow-[0_24px_60px_rgba(121,87,255,0.18)] overflow-hidden transition-all duration-500 hover:-translate-y-1">
-                  <div className="flex flex-col lg:flex-row lg:items-stretch min-h-[500px] lg:min-h-[540px]">
+                  <div className="flex flex-col lg:flex-row lg:items-stretch">
                     {/* ========================================================= */}
-                    {/* LEFT PANEL (Large Website Preview — 60%) */}
+                    {/* LEFT PANEL (Edge-to-Edge Website Preview — 60%) */}
                     {/* ========================================================= */}
-                    <div className="w-full lg:w-[60%] flex flex-col justify-center p-4 sm:p-6 lg:p-7 bg-[#0c0d18] dark:bg-[#080810] relative overflow-hidden border-b lg:border-b-0 lg:border-r border-[var(--border)] dark:border-[rgba(139,92,246,0.22)]">
-                      {/* Ambient purple radial glow & subtle grid */}
-                      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(121,87,255,0.22),transparent_72%)] pointer-events-none" />
-                      <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(139,92,246,0.07)_1px,transparent_1px),linear-gradient(to_bottom,rgba(139,92,246,0.07)_1px,transparent_1px)] bg-[size:28px_28px] pointer-events-none opacity-50" />
-
-                      {/* Subtle top bar inside visual stage */}
-                      <div className="relative z-10 flex items-center justify-between gap-3 mb-3 sm:mb-4">
-                        <span className="font-mono text-[11px] text-slate-400 tracking-widest font-medium">
-                          {cardIndexStr} / {cardTotalStr}
-                        </span>
-
-                        {project.liveUrl && (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-400/25">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                            <span>Live Preview</span>
-                          </span>
-                        )}
-                      </div>
-
-                      {/* Large Browser-Window Screenshot Frame */}
-                      <div className="relative z-10 w-full my-auto">
-                        <div className="relative w-full rounded-2xl overflow-hidden border border-violet-400/25 bg-[#11111F] shadow-[0_18px_48px_rgba(0,0,0,0.55),0_0_40px_rgba(121,87,255,0.18)] transition-all duration-500 ease-out group-hover/card:border-violet-400/50 group-hover/card:shadow-[0_22px_58px_rgba(0,0,0,0.65),0_0_54px_rgba(121,87,255,0.28)]">
-                          {/* Browser Window Header */}
-                          <div className="h-7 w-full bg-[#17172A] border-b border-white/10 px-3.5 flex items-center justify-between">
-                            <div className="flex items-center gap-1.5">
-                              <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
-                              <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
-                              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
-                            </div>
-                            <div className="h-4 px-3 rounded-full bg-[#0e0f1c] border border-white/10 flex items-center justify-center text-[10px] font-mono text-slate-300 tracking-wide">
-                              {project.code ? project.code : 'portfolio.preview'}
-                            </div>
-                            <Layers className="w-3.5 h-3.5 text-slate-400" />
+                    <div className="w-full lg:w-[60%] relative aspect-[16/9] lg:aspect-auto lg:min-h-[420px] overflow-hidden bg-[#080810] border-b lg:border-b-0 lg:border-r border-[var(--border)] dark:border-[rgba(139,92,246,0.22)]">
+                      {project.image ? (
+                        <Image
+                          src={getAssetPath(project.image)}
+                          alt={`Website screenshot preview for ${project.title}`}
+                          fill
+                          sizes="(max-width: 1024px) 92vw, 760px"
+                          className="object-cover object-top transition-transform duration-700 ease-out group-hover/card:scale-[1.03]"
+                          priority={idx === 0}
+                        />
+                      ) : (
+                        <div className="w-full h-full flex flex-col justify-center items-center p-6 text-center bg-[#11111F]">
+                          <div className="w-14 h-14 rounded-xl bg-violet-500/15 border border-violet-400/30 flex items-center justify-center mb-3 text-violet-300">
+                            <Layers className="w-7 h-7" />
                           </div>
-
-                          {/* Full-width 16:9 Screenshot Stage (no cropping, preserves original proportions) */}
-                          <div className="relative w-full aspect-[16/9] overflow-hidden bg-[#080810]">
-                            {project.image ? (
-                              <Image
-                                src={getAssetPath(project.image)}
-                                alt={`Website screenshot preview for ${project.title}`}
-                                fill
-                                sizes="(max-width: 1024px) 92vw, 760px"
-                                className="object-contain object-center transition-transform duration-700 ease-out group-hover/card:scale-[1.03]"
-                                priority={idx === 0}
-                              />
-                            ) : (
-                              <div className="w-full h-full flex flex-col justify-center items-center p-6 text-center bg-[#11111F]">
-                                <div className="w-14 h-14 rounded-xl bg-violet-500/15 border border-violet-400/30 flex items-center justify-center mb-3 text-violet-300">
-                                  <Layers className="w-7 h-7" />
-                                </div>
-                                <div className="w-3/4 h-2 bg-white/10 rounded-full mb-2" />
-                                <div className="w-1/2 h-2 bg-violet-500/20 rounded-full" />
-                              </div>
-                            )}
-                          </div>
+                          <div className="w-3/4 h-2 bg-white/10 rounded-full mb-2" />
+                          <div className="w-1/2 h-2 bg-violet-500/20 rounded-full" />
                         </div>
-                      </div>
+                      )}
                     </div>
 
                     {/* ========================================================= */}
