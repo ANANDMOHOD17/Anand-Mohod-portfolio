@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://anandmohod17.github.io/Anand-Mohod-portfolio/sitemap.xml
