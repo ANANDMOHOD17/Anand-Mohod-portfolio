@@ -386,9 +386,17 @@ export default function NameFillPreloader({
           {/* Top Right: Portfolio Year */}
           <div className="font-mono text-[11px] sm:text-xs text-[#8A8A93] tracking-widest uppercase">
             <span>{PRELOADER_CONFIG.labels.topRight}</span>
-            <span className="ml-3 text-[10px] text-[#8A8A93]/50 hover:text-[#8F8FD6] cursor-pointer hidden md:inline">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                triggerExitSequence();
+              }}
+              aria-label="Skip intro animation"
+              className="pointer-events-auto ml-3 text-[10px] text-[#8A8A93]/70 hover:text-[#8F8FD6] focus:outline-none focus-visible:ring-1 focus-visible:ring-[#8F8FD6] rounded cursor-pointer hidden md:inline"
+            >
               [SKIP ➔]
-            </span>
+            </button>
           </div>
         </div>
 

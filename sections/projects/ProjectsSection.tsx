@@ -412,7 +412,7 @@ export default function ProjectsSection() {
           {/* Left: Monospace Label & 3-line Headline */}
           <div className="space-y-3">
             <div className="font-mono text-xs sm:text-sm tracking-[0.24em] uppercase text-[var(--text-faint)] flex items-center gap-2">
-              <span className="font-bold text-[var(--text)]">04</span>
+              <span className="font-bold text-[var(--text)]">03</span>
               <span className="text-[var(--text-faint)]">/</span>
               <span>SELECTED WORK</span>
             </div>

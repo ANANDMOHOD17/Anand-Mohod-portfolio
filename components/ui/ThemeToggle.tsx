@@ -78,22 +78,27 @@ export default function ThemeToggle({ className = '' }: { className?: string }) 
         applyTheme(nextTheme);
       });
 
-      transition.ready.then(() => {
-        const clipPath = [
-          `circle(0px at ${x}px ${y}px)`,
-          `circle(${endRadius}px at ${x}px ${y}px)`,
-        ];
-        document.documentElement.animate(
-          {
-            clipPath: nextTheme === 'dark' ? [...clipPath].reverse() : clipPath,
-          },
-          {
-            duration: 350,
-            easing: 'ease-in-out',
-            pseudoElement: nextTheme === 'dark' ? '::view-transition-old(root)' : '::view-transition-new(root)',
-          }
-        );
-      });
+      transition.ready
+        ?.then(() => {
+          const clipPath = [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${endRadius}px at ${x}px ${y}px)`,
+          ];
+          document.documentElement.animate(
+            {
+              clipPath: nextTheme === 'dark' ? [...clipPath].reverse() : clipPath,
+            },
+            {
+              duration: 350,
+              easing: 'ease-in-out',
+              pseudoElement: nextTheme === 'dark' ? '::view-transition-old(root)' : '::view-transition-new(root)',
+            }
+          );
+        })
+        .catch(() => {
+          // Ignore AbortError when another view transition supersedes this one
+        });
+      transition.finished?.catch(() => {});
     } else {
       applyTheme(nextTheme);
     }

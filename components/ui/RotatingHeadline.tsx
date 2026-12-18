@@ -31,7 +31,7 @@ export default function RotatingHeadline() {
   const [enterIndex, setEnterIndex] = useState<number | null>(null); // incoming pair
   const [phase, setPhase] = useState<TransitionPhase>('idle');
 
-  const containerRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLHeadingElement>(null);
   const isVisibleRef = useRef(true);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -118,7 +118,7 @@ export default function RotatingHeadline() {
   };
 
   return (
-    <div
+    <h1
       ref={containerRef}
       className="hero-mask-title flex flex-col space-y-2 select-none"
       aria-label={ariaLabel}
@@ -218,6 +218,6 @@ export default function RotatingHeadline() {
           )}
         </div>
       </div>
-    </div>
+    </h1>
   );
 }

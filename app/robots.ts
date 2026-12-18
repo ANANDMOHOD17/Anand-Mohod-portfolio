@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://anandmohod.vercel.app/sitemap.xml',
+    sitemap: 'https://anandmohod17.github.io/Anand-Mohod-portfolio/sitemap.xml',
   };
 }

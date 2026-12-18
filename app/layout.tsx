@@ -10,6 +10,10 @@ import { SmoothScrollProvider } from '@/components/ui/SmoothScrollProvider';
 import NameFillPreloader from '@/components/ui/NameFillPreloader';
 
 import { profileData } from '@/data/profile';
+import { getAssetPath } from '@/lib/utils';
+
+const SITE_URL = 'https://anandmohod17.github.io/Anand-Mohod-portfolio';
+const OG_IMAGE_URL = `${SITE_URL}/images/profile.jpg`;
 
 const inter = Inter({
   subsets: ['latin'],
@@ -48,13 +52,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://anandmohod.vercel.app',
+    url: SITE_URL,
     title: `${profileData.name} | ${profileData.title}`,
     description: profileData.tagline,
     siteName: `${profileData.name} Portfolio`,
     images: [
       {
-        url: '/og-image.png',
+        url: OG_IMAGE_URL,
         width: 1200,
         height: 630,
         alt: `${profileData.name} - ${profileData.title}`,
@@ -65,12 +69,12 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `${profileData.name} | ${profileData.title}`,
     description: profileData.tagline,
-    images: ['/og-image.png'],
+    images: [OG_IMAGE_URL],
   },
   icons: {
-    icon: '/favicon.svg',
+    icon: getAssetPath('/favicon.svg'),
   },
-  metadataBase: new URL('https://anandmohod.vercel.app'),
+  metadataBase: new URL(SITE_URL),
 };
 
 export default function RootLayout({
@@ -158,7 +162,7 @@ export default function RootLayout({
       </head>
       <body className="bg-[var(--bg)] text-[var(--text)] min-h-screen relative is-loading">
         {/* Unique Name Fill Preloader */}
-        <NameFillPreloader name="ANAND MOHOD" />
+        <NameFillPreloader name="ANAND MOHOD" enableSessionSkip={true} />
 
         {/* Main Portfolio Content — hidden until curtain exit begins */}
         <div id="portfolio-main-wrapper">

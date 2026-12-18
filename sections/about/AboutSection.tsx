@@ -91,7 +91,7 @@ export default function AboutSection() {
               <div className="border-l-2 border-[var(--accent)] pl-4 py-2 bg-[var(--bg-subtle)] rounded-r-xl p-3 border border-[var(--border)] shadow-[var(--shadow-sm)]">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[var(--accent)]" />
-                  <h4 className="text-[var(--text)] font-bold text-sm">Systematic Problem Solving</h4>
+                  <h3 className="text-[var(--text)] font-bold text-sm">Systematic Problem Solving</h3>
                 </div>
                 <p className="text-[var(--text-muted)] text-xs mt-1 leading-normal pl-6">
                   Deconstructing complex problems down to core data structures and algorithmic efficiency.
@@ -100,7 +100,7 @@ export default function AboutSection() {
               <div className="border-l-2 border-[var(--accent-2)] pl-4 py-2 bg-[var(--bg-subtle)] rounded-r-xl p-3 border border-[var(--border)] shadow-[var(--shadow-sm)]">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[var(--accent)]" />
-                  <h4 className="text-[var(--text)] font-bold text-sm">Pragmatic Execution</h4>
+                  <h3 className="text-[var(--text)] font-bold text-sm">Pragmatic Execution</h3>
                 </div>
                 <p className="text-[var(--text-muted)] text-xs mt-1 leading-normal pl-6">
                   Writing clean, readable code and testing edge cases rather than over-engineering abstractions.

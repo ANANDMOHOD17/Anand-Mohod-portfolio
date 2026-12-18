@@ -52,9 +52,9 @@ export default function Footer() {
 
           {/* Quick Navigation */}
           <div>
-            <h3 className="text-xs font-mono uppercase tracking-wider text-[var(--text)] mb-4 font-semibold">
+            <h2 className="text-xs font-mono uppercase tracking-wider text-[var(--text)] mb-4 font-semibold">
               Navigation
-            </h3>
+            </h2>
             <ul className="space-y-2.5 text-sm">
               {[
                 { href: '/#about', label: 'About Me' },
@@ -78,9 +78,9 @@ export default function Footer() {
 
           {/* Contact Links */}
           <div>
-            <h3 className="text-xs font-mono uppercase tracking-wider text-[var(--text)] mb-4 font-semibold">
+            <h2 className="text-xs font-mono uppercase tracking-wider text-[var(--text)] mb-4 font-semibold">
               Contact
-            </h3>
+            </h2>
             <ul className="space-y-2.5 text-sm">
               <li>
                 <a

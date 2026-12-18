@@ -7,6 +7,8 @@ import GlassCard from '@/components/ui/GlassCard';
 import GlassButton from '@/components/ui/GlassButton';
 import MagneticButton from '@/components/ui/MagneticButton';
 import { profileData } from '@/data/profile';
+import { projectsData } from '@/data/projects';
+import { certificatesData } from '@/data/certificates';
 import { FileText, Download, ExternalLink, CheckCircle2, Code2, Layers } from 'lucide-react';
 
 const skills = [
@@ -18,8 +20,8 @@ const skills = [
 ];
 
 const highlights = [
-  '6 practical applications across climate-risk AI, recycling, rental, and store management',
-  '15+ technical program & hackathon certificates (IBM, ISRO, OpenAI, TCS, Deloitte, Google Ads)',
+  `${projectsData.length} practical projects across healthcare, agritech, retail ERP/POS, real estate, and computer vision`,
+  `${certificatesData.length} verified certificates (AWS, Microsoft & LinkedIn, Google Cloud, IBM, TCS, Deloitte, ISRO, NICE, YCCE, PRMIT&R)`,
   'Internship availability: Open to paid/unpaid roles | Remote or Offline (1–6 months)',
   'Specialized in Python Development, Software Development & Full-Stack Development',
 ];

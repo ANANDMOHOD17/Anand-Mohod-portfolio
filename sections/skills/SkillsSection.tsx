@@ -74,7 +74,11 @@ export default function SkillsSection() {
         />
 
         {/* ── Category Filter Tabs — Individual categories only ── */}
-        <div className="flex items-center justify-start gap-2 mb-8 pb-3 border-b border-[var(--border)] overflow-x-auto scrollbar-none">
+        <div
+          role="tablist"
+          aria-label="Skill categories"
+          className="flex items-center justify-start gap-2 mb-8 pb-3 border-b border-[var(--border)] overflow-x-auto scrollbar-none"
+        >
           {/* Per-category tabs */}
           {categories.map((cat) => {
             const isSelected = selectedCategory === cat.label;
@@ -82,6 +86,8 @@ export default function SkillsSection() {
               <button
                 key={cat.label}
                 type="button"
+                role="tab"
+                aria-selected={isSelected}
                 onClick={() => setSelectedCategory(cat.label)}
                 className={`relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold tracking-wide transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${
                   isSelected
