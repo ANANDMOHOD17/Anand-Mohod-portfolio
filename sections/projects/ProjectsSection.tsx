@@ -24,10 +24,10 @@ import { cn, getAssetPath } from '@/lib/utils';
 
 function getTechIcon(tag: string) {
   const t = tag.toLowerCase();
-  if (t.includes('react') || t.includes('vite') || t.includes('tailwind') || t.includes('css') || t.includes('html')) {
+  if (t.includes('react') || t.includes('vite') || t.includes('tailwind') || t.includes('css') || t.includes('html') || t.includes('typescript')) {
     return Code2;
   }
-  if (t.includes('sql') || t.includes('mongo') || t.includes('postgres')) {
+  if (t.includes('sql') || t.includes('mongo') || t.includes('postgres') || t.includes('indexeddb')) {
     return Database;
   }
   if (t.includes('python') || t.includes('node') || t.includes('express') || t.includes('flask') || t.includes('fastapi')) {
@@ -145,19 +145,19 @@ export const selectedProjectsData: PortfolioProject[] = [
   },
   {
     index: '05',
-    badge: 'DATABASE · ENTERPRISE SOFTWARE',
+    badge: 'FULL STACK · RETAIL ERP & POS',
     year: '2026',
-    event: 'Retail Management Software',
-    status: 'Completed',
-    code: 'SMS-26',
-    title: 'Smart Store Management System',
-    subtitle: 'Inventory Control & Customer Billing Suite',
+    event: 'Single-Store Grocery ERP & POS',
+    status: 'Live Deployment',
+    code: 'AP-26',
+    title: 'Aditya Provisions',
+    subtitle: 'Smart Grocery Store Management System',
     description:
-      'Database-driven management application providing real-time store inventory tracking, automated replenishment alerts, customer records, and structured transactional SQL operations solving retail administration needs.',
-    tags: ['SQL', 'Node.js', 'JavaScript', 'HTML5', 'CSS3'],
-    role: 'Database & Backend Developer — Designed normalized relational schema, programmed transactional CRUD operations, and optimized store data retrieval.',
-    image: '/images/projects/smart-store-management.jpg',
-    caseStudyUrl: '/projects/smart-store-management',
+      'A full-stack retail management application designed for Aditya Provisions, featuring inventory management, POS billing with GST and Credit/Udhaar, supplier and customer management, purchase tracking, expiry alerts, and 12 financial reports.',
+    tags: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Node.js', 'Express.js', 'MySQL / SQLite', 'IndexedDB'],
+    role: 'Full-Stack Developer — Built the React/TypeScript ERP interface, Express REST API, 16-table MySQL/SQLite database schema, IndexedDB standalone fallback, IST/INR POS billing & A4/thermal invoices, and batch expiry tracking.',
+    image: '/images/projects/aditya-provisions.jpg',
+    caseStudyUrl: '/projects/aditya-provisions',
     liveUrl: 'https://anandmohod17.github.io/Smart-grocery-system/',
     githubUrl: 'https://github.com/ANANDMOHOD17/Smart-grocery-system',
   },
